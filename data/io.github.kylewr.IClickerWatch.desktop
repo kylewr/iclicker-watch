@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=iClicker Watch
+Comment=Play an alarm when your iClicker window changes
+Exec=iclicker-watch
+Icon=io.github.kylewr.IClickerWatch
+Terminal=false
+Categories=Utility;Education;
+Keywords=iclicker;alarm;window;monitor;
+StartupNotify=true

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.kylewr.IClickerWatch</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>MIT</project_license>
+  <name>iClicker Watch</name>
+  <summary>Hear an alarm when your iClicker window changes</summary>
+  <description>
+    <p>Choose an application window and receive a repeating sound when its contents change. iClicker Watch monitors the entire selected window, with a wide live preview and simple Stop and Acknowledge controls.</p>
+    <p>Window sharing uses the desktop screen-capture portal. Captured images stay in memory and are never saved or uploaded.</p>
+  </description>
+  <developer id="io.github.kylewr">
+    <name>kylewr</name>
+  </developer>
+  <launchable type="desktop-id">io.github.kylewr.IClickerWatch.desktop</launchable>
+  <url type="homepage">https://github.com/kylewr/iclicker-watch</url>
+  <url type="bugtracker">https://github.com/kylewr/iclicker-watch/issues</url>
+  <url type="vcs-browser">https://github.com/kylewr/iclicker-watch</url>
+  <content_rating type="oars-1.1"/>
+  <releases>
+    <release version="0.1.0" date="2026-12-04">
+      <description>
+        <p>Initial Flatpak release with entire-window monitoring, a landscape preview, and repeating audio alarms.</p>
+      </description>
+    </release>
+  </releases>
+</component>

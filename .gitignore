@@ -1,0 +1,7 @@
+__pycache__/
+*.py[cod]
+.flatpak-builder/
+.cache/
+build/
+dist/
+*.flatpak

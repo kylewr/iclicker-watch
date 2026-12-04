@@ -1,0 +1,70 @@
+name: Flatpak
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install build tools and runtime
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes flatpak appstream desktop-file-utils
+          flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+          flatpak install --user --noninteractive --assumeyes flathub org.gnome.Platform//50
+      - name: Restore wheel cache
+        uses: actions/cache@v4
+        with:
+          path: .cache/wheels
+          key: wheels-x86_64-${{ hashFiles('flatpak/package.json') }}
+      - name: Validate desktop integration
+        run: |
+          desktop-file-validate data/io.github.kylewr.IClickerWatch.desktop
+          appstreamcli validate --no-net data/io.github.kylewr.IClickerWatch.metainfo.xml
+      - name: Build and test
+        env:
+          RELEASE_TAG: ${{ startsWith(github.ref, 'refs/tags/') && github.ref_name || '' }}
+        run: |
+          if [ -n "$RELEASE_TAG" ]; then
+            python3 tools/build_flatpak.py --expect-version "$RELEASE_TAG"
+          else
+            python3 tools/build_flatpak.py
+          fi
+      - name: Upload Flatpak and checksums
+        uses: actions/upload-artifact@v4
+        with:
+          name: iclicker-watch-x86_64
+          path: |
+            dist/*.flatpak
+            dist/SHA256SUMS
+          if-no-files-found: error
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: iclicker-watch-x86_64
+          path: dist
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ github.ref_name }}
+        run: |
+          gh release create "$RELEASE_TAG" dist/*.flatpak dist/SHA256SUMS \
+            --verify-tag --title "iClicker Watch $RELEASE_TAG" --notes-file CHANGELOG.md
