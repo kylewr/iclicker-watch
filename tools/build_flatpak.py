@@ -142,8 +142,7 @@ def main() -> int:
     repository = build.parent / f"{build.name}-repo"
     run("flatpak", "build-export", str(repository), str(build), package["branch"])
     bundle = output / f"iclicker-watch-{version}-{package['arch']}.flatpak"
-    run("flatpak", "build-bundle", f"--runtime-repo={package['runtime_repo']}",
-        str(repository), str(bundle), app_id, package["branch"])
+    run("flatpak", "build-bundle", str(repository), str(bundle), app_id, package["branch"])
     (output / "SHA256SUMS").write_text(f"{digest(bundle)}  {bundle.name}\n", encoding="utf-8")
     print(f"\nBuilt and tested {bundle}")
     return 0

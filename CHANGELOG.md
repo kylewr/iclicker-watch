@@ -20,4 +20,4 @@ flatpak run io.github.kylewr.IClickerWatch
 
 Select the iClicker application window in the sharing dialog. Monitoring starts automatically. Use **Acknowledge Alarm** to silence an alarm and resume watching, or **Stop** to pause.
 
-Requires a Linux desktop with a working window-sharing portal and PipeWire. The GNOME 50 runtime is downloaded from Flathub if needed. Window minimization or desktop locking may pause captured updates depending on the compositor.
+Requires a Linux desktop with a working window-sharing portal and PipeWire. If needed, install the runtime first with `flatpak install --user flathub org.gnome.Platform//50`. The application is distributed only as a GitHub release download. Window minimization or desktop locking may pause captured updates depending on the compositor.

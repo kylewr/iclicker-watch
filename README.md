@@ -11,11 +11,13 @@ flatpak install --user ./iclicker-watch-0.1.0-x86_64.flatpak
 flatpak run io.github.kylewr.IClickerWatch
 ```
 
+If the GNOME 50 runtime is not installed, get it from your configured Flathub remote first with `flatpak install --user flathub org.gnome.Platform//50`. The application itself is distributed only through GitHub Releases, not an app repository.
+
 It also appears as **iClicker Watch** in your application launcher. Choose the window containing iClicker in GNOME's sharing dialog; monitoring begins automatically. **Acknowledge Alarm** silences the chime and uses the current window contents as the new baseline. **Stop** pauses monitoring; **Start** resumes it.
 
 The Flatpak targets x86_64 Linux and GNOME Platform 50. A working ScreenCast portal with window capture and PipeWire is required. The selected window should remain open; minimization or locking may suspend captured updates on some desktops. Any visible UI change large enough to pass the built-in noise filter can trigger an alarm, including animations or blinking content. This is visual change detection, not recognition of a particular iClicker state.
 
-Captured frames stay in memory. The sandbox has display/rendering and audio access, but no network or broad filesystem access. Screen capture is granted through the desktop portal. Flatpak downloads the GNOME runtime on first install if needed.
+Captured frames stay in memory. The sandbox has display/rendering and audio access, but no network or broad filesystem access. Screen capture is granted through the desktop portal.
 
 ## Run the Python file
 

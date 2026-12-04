@@ -14,14 +14,13 @@ jobs:
   build:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
+    container:
+      image: ghcr.io/flathub-infra/flatpak-github-actions:gnome-50
+      options: --privileged
     steps:
       - uses: actions/checkout@v4
-      - name: Install build tools and runtime
-        run: |
-          sudo apt-get update
-          sudo apt-get install --yes flatpak appstream desktop-file-utils
-          flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
-          flatpak install --user --noninteractive --assumeyes flathub org.gnome.Platform//50
+      - name: Check preinstalled runtime
+        run: flatpak info org.gnome.Platform//50
       - name: Restore wheel cache
         uses: actions/cache@v4
         with:
