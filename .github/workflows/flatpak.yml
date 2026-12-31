@@ -39,6 +39,8 @@ jobs:
           else
             python3 tools/build_flatpak.py
           fi
+      - name: Verify embedded app details and MIT license
+        run: python3 tools/verify_bundle.py dist/*.flatpak
       - name: Upload Flatpak and checksums
         uses: actions/upload-artifact@v4
         with:

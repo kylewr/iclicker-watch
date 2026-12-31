@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.1 — 2026-12-31
+
+- Embed AppStream metadata in the standalone Flatpak so GNOME Software shows the description, developer, version, and MIT license before installation.
+- Include 64px and 128px preview icons alongside the scalable application icon.
+- Validate that the packaged metadata's ID, release version, and MIT license match the application.
+
 ## 0.1.0 — 2026-12-04
 
 - Monitor the entire application window selected through the desktop portal.
@@ -10,11 +16,11 @@
 
 ## Installation
 
-Download `iclicker-watch-0.1.0-x86_64.flatpak` and `SHA256SUMS` from this release.
+Download `iclicker-watch-0.1.1-x86_64.flatpak` and `SHA256SUMS` from this release. Open the Flatpak in GNOME Software to view its details and install it, or use:
 
 ```sh
 sha256sum --check SHA256SUMS
-flatpak install --user ./iclicker-watch-0.1.0-x86_64.flatpak
+flatpak install --user ./iclicker-watch-0.1.1-x86_64.flatpak
 flatpak run io.github.kylewr.IClickerWatch
 ```
 

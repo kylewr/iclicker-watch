@@ -126,6 +126,15 @@ def main() -> int:
     license_dir.mkdir(parents=True)
     shutil.copy2(ROOT / "LICENSE", license_dir / "LICENSE")
 
+    # flatpak build-bundle reads catalog XML and PNGs from share/app-info;
+    # a raw share/metainfo file alone does not appear in GNOME Software.
+    helper = source_dir / "_prepare_metadata.py"
+    shutil.copy2(ROOT / "tools" / "prepare_metadata.py", helper)
+    run("flatpak", "build", str(build), "python3", "/app/share/iclicker-watch/_prepare_metadata.py",
+        "--prefix", "/app", "--app-id", app_id, "--arch", package["arch"],
+        "--branch", package["branch"], "--version", version)
+    helper.unlink()
+
     pythonpath = f"/app/lib/python{package['python_version']}/site-packages"
     run("flatpak", "build", f"--env=PYTHONPATH={pythonpath}", str(build),
         "python3", "/app/share/iclicker-watch/iclicker_watch.py", "--self-test")

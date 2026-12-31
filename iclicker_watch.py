@@ -30,7 +30,7 @@ from gi.repository import Gdk, GdkPixbuf, Gio, GLib, Gst, Gtk  # noqa: E402
 
 
 APP_ID = "io.github.kylewr.IClickerWatch"
-VERSION = "0.1.0"
+VERSION = "0.1.1"
 PORTAL_BUS = "org.freedesktop.portal.Desktop"
 PORTAL_PATH = "/org/freedesktop/portal/desktop"
 SCREENCAST_IFACE = "org.freedesktop.portal.ScreenCast"
